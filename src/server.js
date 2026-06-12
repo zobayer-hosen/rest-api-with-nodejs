@@ -4,6 +4,7 @@ import { connectDB, disconnectDB } from './config/db.js';
 
 import movieRoutes from './routes/movieRoutes.js';
 import authRoutes from "./routes/authRoutes.js";
+import watchlistRoutes from "./routes/watchlistRoutes.js";
 
 const app = express();
 
@@ -15,6 +16,7 @@ connectDB();
 
 app.use('/movies', movieRoutes); //localhost:8080/movies/hello
 app.use("/auth", authRoutes);//localhost:8080/auth/register
+app.use("/watchlist", watchlistRoutes);//localhost:8080/watchlist/
 
 const PORT = 8080;
 const server = app.listen(PORT, () => {
